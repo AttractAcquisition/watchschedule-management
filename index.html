@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WatchSchedule · Management</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="https://app.watchschedule.com/watch-schedule-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ws-navy:#0B1420;--ws-steel:#1A2433;--ws-gold:#C8A46B;--ws-offwhite:#F7F5F1;--ws-slate:#8A94A6;--ws-seagreen:#4E8D74;
+--ws-navy-deep:#070E17;--ws-steel-2:#212D3E;--ws-steel-3:#2A384B;--ws-line:#2A384B;--ws-line-strong:#3A4A60;--ws-line-faint:#1E2937;
+--ws-text:var(--ws-offwhite);--ws-text-muted:var(--ws-slate);--ws-text-faint:#5C6678;--ws-text-on-gold:#0B1420;
+--ws-gold-bright:#D8B985;--ws-gold-dim:#A8854F;--ws-gold-ghost:#C8A46B1A;--ws-gold-glow:#C8A46B3D;--ws-metric-weekend:#D4B483;
+--ws-warn:#D4A24E;--ws-alert:#C2685E;
+--ws-font-display:"Inter Tight","Manrope",system-ui,sans-serif;--ws-font-ui:"Inter",-apple-system,"Segoe UI",system-ui,sans-serif;--ws-font-mono:"JetBrains Mono","SF Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--ws-navy-deep);color:var(--ws-text);font-family:var(--ws-font-ui);font-size:.9375rem;line-height:1.5;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--ws-gold);outline-offset:2px}
+header{background:var(--ws-navy);border-bottom:1px solid var(--ws-line);padding:16px 28px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:30px}
+h1{font-family:var(--ws-font-display);font-size:1.375rem;margin:0;font-weight:600}
+.sub{color:var(--ws-text-muted);font-size:.8125rem}
+.sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;color:var(--ws-text-muted);font-family:var(--ws-font-mono)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ws-text-faint)}.dot.live{background:var(--ws-seagreen);box-shadow:0 0 8px var(--ws-seagreen)}.dot.err{background:var(--ws-alert)}
+button{background:var(--ws-gold);color:var(--ws-text-on-gold);border:0;border-radius:8px;padding:8px 14px;font:600 .8125rem var(--ws-font-ui);cursor:pointer}
+button:hover{background:var(--ws-gold-bright)}
+main{max-width:1240px;margin:0 auto;padding:28px}
+h2{font-family:var(--ws-font-display);font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ws-gold);margin:30px 0 12px;font-weight:600}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.card{background:var(--ws-steel);border:1px solid var(--ws-line);border-radius:12px;padding:16px 18px}
+.card .l{color:var(--ws-text-muted);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em}
+.card .v{font-family:var(--ws-font-display);font-size:2.5rem;font-weight:600;line-height:1.1;margin-top:6px;color:var(--ws-gold)}
+.card .v.g{color:var(--ws-seagreen)}.card .v.w{color:var(--ws-offwhite)}
+.card .n{color:var(--ws-text-faint);font-size:.75rem;margin-top:4px}
+.two{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.bar{display:grid;grid-template-columns:110px 1fr 46px;gap:10px;align-items:center;margin:9px 0;font-size:.8125rem}
+.bar .t{background:var(--ws-navy);border-radius:6px;height:10px;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--ws-gold);border-radius:6px;transition:width .6s}
+.bar span:last-child{text-align:right;font-family:var(--ws-font-mono);color:var(--ws-text-muted)}
+.spark{display:flex;align-items:flex-end;gap:3px;height:120px;margin-top:8px}
+.spark b{flex:1;background:var(--ws-gold-dim);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.spark b:hover{background:var(--ws-gold-bright)}
+.spark b:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ws-steel-2);border:1px solid var(--ws-line-strong);padding:2px 6px;border-radius:4px;font:.6875rem var(--ws-font-mono);white-space:nowrap}
+.axis{display:flex;justify-content:space-between;color:var(--ws-text-faint);font:.6875rem var(--ws-font-mono);margin-top:6px}
+.banner{background:var(--ws-gold-ghost);border:1px solid var(--ws-gold-dim);color:var(--ws-gold-bright);padding:12px 16px;border-radius:10px;margin-bottom:16px;display:none;font-size:.8125rem}
+.banner.err{background:#C2685E1A;border-color:var(--ws-alert);color:#E8A79F}
+footer{color:var(--ws-text-faint);font-size:.75rem;text-align:center;padding:30px}
+</style></head><body>
+<header>
+  <img src="https://app.watchschedule.com/watch-schedule-logo.png" alt="WatchSchedule" onerror="this.style.display='none'">
+  <div><h1>Management</h1><div class="sub">Live overview of app.watchschedule.com</div></div>
+  <div class="sp"></div>
+  <span class="pill"><span class="dot" id="dot"></span><span id="status">connecting…</span></span>
+  <button id="refresh">Refresh</button>
+</header>
+<main>
+  <div class="banner" id="banner"></div>
+  <h2>Sign-ups &amp; activity</h2>
+  <div class="grid" id="g1"></div>
+  <h2>Vessels &amp; crew</h2>
+  <div class="grid" id="g2"></div>
+  <div class="two">
+    <div><h2>Sign-ups · last 30 days</h2><div class="card"><div class="spark" id="spark"></div><div class="axis"><span id="a0"></span><span id="a1"></span></div></div></div>
+    <div><h2>Crew by department</h2><div class="card" id="dept"></div></div>
+    <div><h2>Subscriptions</h2><div class="card" id="pay"></div></div>
+    <div><h2>Plan tier</h2><div class="card" id="tier"></div></div>
+    <div><h2>Onboarding funnel</h2><div class="card" id="onb"></div></div>
+  </div>
+</main>
+<footer>Aggregate counts only · no personal data is exposed · auto-refreshes</footer>
+<script src="config.js"></script>
+<script>
+const C=window.WS_CONFIG,$=id=>document.getElementById(id),n=x=>Number(x||0).toLocaleString();
+const card=(l,v,note,cls='')=>`<div class="card"><div class="l">${l}</div><div class="v ${cls}">${n(v)}</div>${note?`<div class="n">${note}</div>`:''}</div>`;
+function bars(el,obj,order){const k=(order||Object.keys(obj)).filter(x=>x in obj||order),max=Math.max(1,...k.map(x=>obj[x]||0));
+ el.innerHTML=k.length?k.map(x=>`<div class="bar"><span>${x.replace(/_/g,' ')}</span><span class="t"><i style="width:${(obj[x]||0)/max*100}%"></i></span><span>${n(obj[x])}</span></div>`).join(''):'<span class="sub">No data yet</span>'}
+function banner(msg,err){const b=$('banner');b.textContent=msg;b.className='banner'+(err?' err':'');b.style.display=msg?'block':'none'}
+function render(s){
+ $('g1').innerHTML=card('Total sign-ups',s.signups_total,`${n(s.confirmed_users)} email-confirmed`)+card('Sign-ups · 7 days',s.signups_7d,`${n(s.signups_30d)} in 30 days`)+
+  card('Active · 24h',s.active_24h,'signed in',"g")+card('Active · 7 days',s.active_7d,'signed in','g')+card('Active · 30 days',s.active_30d,'signed in','g');
+ $('g2').innerHTML=card('Vessels',s.vessels,`${n(s.onboarding_complete)} onboarded`)+card('Crew members',s.crew_total,`${n(s.crew_eligible)} eligible`)+
+  card('Avg crew / vessel',s.avg_crew_per_vessel,'','w')+card('Schedules generated',s.schedules_total,`${n(s.schedules_7d)} in 7 days`)+
+  card('Vessels w/ live schedule',s.vessels_with_current_schedule,'')+card('Charters booked',s.charters_booked,'')+card('Leave booked',s.leave_booked,'','w');
+ const d=s.signups_by_day||[],m=Math.max(1,...d.map(x=>x.n));
+ $('spark').innerHTML=d.map(x=>`<b style="height:${x.n/m*100}%" data-t="${x.d}: ${x.n}"></b>`).join('');
+ $('a0').textContent=d[0]?.d||'';$('a1').textContent=d.at(-1)?.d||'';
+ bars($('dept'),s.crew_by_department||{},['deck','interior','engineering','officer']);
+ bars($('pay'),s.payment_status||{},['active','unpaid','past_due','canceled']);
+ bars($('tier'),s.product_tier||{});
+ bars($('onb'),s.onboarding_steps||{},['crew','settings','generate','complete']);
+}
+async function load(){
+ if(!C||!C.SUPABASE_ANON_KEY||C.SUPABASE_ANON_KEY.startsWith('PASTE')){$('dot').className='dot err';$('status').textContent='not configured';banner('Add the Supabase anon key to config.js.',true);return}
+ $('status').textContent='loading…';
+ try{
+  const r=await fetch(C.SUPABASE_URL+'/rest/v1/rpc/admin_dashboard_stats',{method:'POST',headers:{apikey:C.SUPABASE_ANON_KEY,Authorization:'Bearer '+C.SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:'{}'});
+  if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,160));
+  const s=await r.json();render(s);banner('');
+  $('dot').className='dot live';$('status').textContent='updated '+new Date(s.generated_at).toLocaleTimeString();
+ }catch(e){$('dot').className='dot err';$('status').textContent='error';banner('Could not load stats: '+e.message+' — has dashboard_stats.sql been run?',true)}
+}
+$('refresh').onclick=load;load();setInterval(load,(C.REFRESH_SECONDS||60)*1000);
+</script></body></html>
